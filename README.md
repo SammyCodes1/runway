@@ -6,7 +6,7 @@ Every displayed figure comes from an API response or from arithmetic on those fi
 
 ## Live demo
 
-https://runway-sammy-codes-projects.vercel.app
+https://runway-ten-lyart.vercel.app
 
 The deployment is production because Vercel assigns a project's first deployment to production. Cron jobs run on that production deployment. There is no separate preview URL yet.
 
@@ -26,7 +26,7 @@ Not recorded.
 
 No demo-treasury button is on the page. A demo address was not provided.
 
-## How CoinGecko is used
+## How Coingecko API is used
 
 Calls go through `/app/api/*` and server code. The browser never receives `COINGECKO_API_KEY`. The Pro base URL is `https://pro-api.coingecko.com/api/v3`. The key is sent as the header `x-cg-pro-api-key`. Responses are cached in memory for 45 seconds. HTTP 429 and 500, 502, 503, and 504 are retried with backoff. Bodies are checked with Zod.
 
@@ -147,7 +147,6 @@ From this folder. The command should print nothing.
 git diff --cached | Select-String -Pattern 'COINGECKO_API_KEY\s*=\s*\S+','OPENAI_API_KEY\s*=\s*\S+','TELEGRAM_BOT_TOKEN\s*=\s*\S+','TELEGRAM_CHAT_ID\s*=\s*\S+','CRON_SECRET\s*=\s*\S+','JUPITER_API_KEY\s*=\s*\S+','x-cg-pro-api-key\s*[:=]\s*\S+','x_cg_pro_api_key\s*=\s*\S+','sk-[A-Za-z0-9]'
 ```
 
-There are no commits yet, so `git log` has no history to scan. Do not commit `.env.local` or `data/agent.json`.
 
 ## License
 
